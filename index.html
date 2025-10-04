@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chem Kit Daily</title>
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+  body {background-color:#1a1f25;color:#e0e0e0;line-height:1.6;overflow-x:hidden;}
+
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+
+  .container{width:90%;max-width:1200px;margin:auto;padding:2rem 0;}
+
+  /* Animations */
+  .fade-in{opacity:0;transform:translateY(30px);transition:all 0.8s ease-out;}
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+  .glow-on-scroll{box-shadow:0 0 15px #00ff7f20;transition:0.4s;}
+  .glow-on-scroll.visible{box-shadow:0 0 30px #00ff7f;transform:translateY(-5px);}
+
+  /* Header Title */
+  .header-title{
+    background-color:#0d1117;color:#00ff7f;text-align:center;padding:1rem 2rem;border-radius:20px;
+    font-size:2rem;font-weight:bold;margin:1rem auto;display:block;
+    box-shadow:0 0 15px #00ff7f40;
+    position:sticky; top:10px; z-index:1000;
+  }
+
+  /* Hero Section */
+  .hero {
+    position:relative;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:4rem 1rem;
+    background: linear-gradient(90deg, #1a1f25 0%, #222831 100%);
+    overflow:hidden;
+  }
+  .hero h1{font-size:2.5rem;color:#00ff7f;margin-bottom:1rem;z-index:2;position:relative;}
+  .hero p{font-size:1.2rem;margin-bottom:1rem;z-index:2;position:relative;}
+  .hero .cta-btn {
+    background-color:#00ff7f;color:#0d1117;padding:1rem 2rem;border-radius:12px;
+    font-weight:bold;transition:0.3s;cursor:pointer;position:relative;z-index:2;
+  }
+  .hero .cta-btn:hover{background-color:#00cc63;}
+
+  /* Particle canvas */
+  #particle-canvas {position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;}
+
+  /* Video Section */
+  .video-container {
+    margin-top:2rem;width:100%;max-width:800px;position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:20px;box-shadow:0 0 20px #00ff7f50;z-index:2;
+  }
+  .video-container iframe {position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:20px;}
+
+  /* Countdown Timer Card */
+  .countdown-card {
+    display:inline-block;padding:0.5rem 1rem;background-color:#ff4d4d;color:white;border-radius:12px;font-weight:bold;margin-top:1.5rem;z-index:2;position:relative;
+  }
+
+  /* Features Section */
+  .features{display:flex;flex-direction:column;gap:2rem;padding:4rem 1rem;}
+  .feature-item {
+    background-color:#111820;padding:2rem;border-radius:25px;text-align:center;
+    transition:all 0.4s;box-shadow:0 0 15px #00ff7f20;
+  }
+  .feature-item:hover{transform:translateY(-5px);box-shadow:0 0 25px #00ff7f;}
+  .feature-item h3{color:#00ff7f;margin-bottom:1rem;}
+  .feature-item p{color:#c0c0c0;}
+
+  /* Product Showcase */
+  .product{display:flex;flex-direction:column;align-items:center;gap:1.5rem;padding:4rem 1rem;text-align:center;}
+  .product img{border-radius:20px;box-shadow:0 0 20px #00ff7f40;}
+  .product h2{color:#00ff7f;margin-bottom:1rem;}
+  .product p{margin-bottom:2rem;color:#c0c0c0;}
+  .product .buy-btn{background-color:#00ff7f;color:#0d1117;padding:1rem 2rem;border-radius:12px;font-weight:bold;transition:0.3s;cursor:pointer;}
+  .product .buy-btn:hover{background-color:#00cc63;}
+
+  /* Kit Offers Grid */
+  .kit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;padding:4rem 1rem;}
+  .kit-card{
+    background-color:#111820;padding:1.5rem;border-radius:25px;text-align:center;transition:0.4s;box-shadow:0 0 15px #00ff7f20;
+  }
+  .kit-card img{border-radius:25px;margin-bottom:1rem;}
+  .kit-card h3{color:#00ff7f;margin-bottom:0.5rem;}
+  .kit-card p{color:#c0c0c0;margin-bottom:1rem;}
+  .kit-card a{background-color:#00ff7f;color:#0d1117;padding:0.7rem 1.5rem;border-radius:12px;font-weight:bold;transition:0.3s;display:inline-block;}
+  .kit-card a:hover{background-color:#00cc63;}
+
+  /* Testimonials */
+  .testimonials{background-color:#111820;padding:4rem 1rem;}
+  .testimonials h2{color:#00ff7f;text-align:center;margin-bottom:2rem;}
+  .testimonial-item{
+    background-color:#0d1117;padding:1.5rem;border-radius:25px;margin-bottom:1.5rem;box-shadow:0 0 15px #00ff7f20;transition:0.3s;
+  }
+  .testimonial-item:hover{box-shadow:0 0 30px #00ff7f;transform:translateY(-5px);}
+  .testimonial-item p{color:#c0c0c0;margin-bottom:0.5rem;}
+  .testimonial-item h4{color:#00ff7f;font-size:1rem;}
+
+  /* FAQ */
+  .faq{padding:4rem 1rem;}
+  .faq h2{color:#00ff7f;text-align:center;margin-bottom:2rem;}
+  .faq-item{margin-bottom:1.5rem;}
+  .faq-item h4{color:#00ff7f;margin-bottom:0.5rem;}
+  .faq-item p{color:#c0c0c0;}
+
+  /* Footer */
+  footer{background-color:#111820;text-align:center;padding:2rem 1rem;margin-top:2rem;color:#00ff7f;}
+
+  /* Floating Social Icons */
+  .social-icons{
+    position:fixed;top:50%;left:10px;transform:translateY(-50%);display:flex;flex-direction:column;gap:1rem;z-index:1000;
+  }
+  .social-icons a{
+    display:inline-block;width:40px;height:40px;background-color:#0d1117;color:#00ff7f;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px #00ff7f20;transition:0.3s;font-size:18px;
+  }
+  .social-icons a:hover{box-shadow:0 0 20px #00ff7f;}
+
+  /* Floating Update Button */
+  .update-btn{
+    position:fixed;bottom:30px;right:20px;padding:1rem 1.5rem;background-color:#00ff7f;color:#0d1117;border-radius:25px;font-weight:bold;cursor:pointer;box-shadow:0 0 20px #00ff7f50;z-index:1000;transition:0.3s;
+  }
+  .update-btn:hover{background-color:#00cc63;}
+  .update-btn a{color:#0d1117;text-decoration:none;display:block;}
+
+  /* Responsive */
+  @media (min-width:768px){
+    .features{flex-direction:row;justify-content:space-between;}
+    .feature-item{flex:1;}
+    .product{flex-direction:row;justify-content:center;gap:3rem;text-align:left;}
+    .product .details{flex:1;}
+    .product img{flex:1;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Header Title -->
+<div class="header-title fade-in">Chem Kit Daily</div>
+
+<!-- Hero Section -->
+<section class="hero fade-in">
+  <canvas id="particle-canvas"></canvas>
+  <h1>Explore the Magic of Science!</h1>
+  <p>Hands-on experiments for kids and adults. Learn, explore, and have fun with our premium science kits.</p>
+  <a href="https://imp.i328067.net/153YD9" class="cta-btn">Get Your Kit Now</a>
+
+  <!-- Video Placeholder -->
+  <div class="video-container">
+    <iframe src="https://www.youtube.com/embed/DkKbHBWCnWE" allowfullscreen></iframe>
+  </div>
+
+  <!-- Countdown Timer Card -->
+  <div class="countdown-card" id="countdown">Offer ends in: 00d 00h 00m 00s</div>
+</section>
+
+<!-- Features Section -->
+<section class="container features fade-in">
+  <div class="feature-item glow-on-scroll">
+    <h3>Fun Experiments</h3>
+    <p>Exciting hands-on experiments that make science entertaining and educational for all ages.</p>
+  </div>
+  <div class="feature-item glow-on-scroll">
+    <h3>Learn & Discover</h3>
+    <p>Develop STEM skills, curiosity, and scientific thinking through engaging kits.</p>
+  </div>
+  <div class="feature-item glow-on-scroll">
+    <h3>Safe & High Quality</h3>
+    <p>All materials are safe, durable, and tested for an exceptional learning experience.</p>
+  </div>
+</section>
+
+<!-- Product Showcase -->
+<section class="container product fade-in">
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4kZmvg2_fTIf07nNG4NWtEQESSe_8Snhp-z0ob_SsNvKtMJttdt-HYv2phZRNcJHqUgjOmVbCk6177j32JgOVJ4pSY8kKwiqaTsfGQe1su41AaZV5kgGUM79_3uYg8hmpIynFRpCKMdIR3eL1uyf3c-A4zWB975NN7wrlR0ccZjanRymhsUJ1Rmkzmcs/s1600/mel8.png" alt="Science Kit">
+  <div class="details">
+    <h2>Featured Science Kit</h2>
+    <p>Unlock the wonders of chemistry and physics at home. Perfect for curious minds of all ages.</p>
+    <a href="https://imp.i328067.net/153YD9" class="buy-btn">Learn More</a>
+  </div>
+</section>
+
+<!-- Kit Offers Grid -->
+<section class="container kit-grid fade-in">
+  <div class="kit-card glow-on-scroll">
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgI3OGb1apQohTocmhkIf2B-CfBZ37gxvPd8SVkKMLJ79KBPIVQzzeCMsdoow4nDrFyyMIO9TnkU0awngiKh5Oc4jmlT0cYtqQDrhyphenhyphenI-EyOYsE40JHrmYAwiZzCqYFcme2p1aV8EnUN4C0O16xEYH7H_nCe6VDv0YNiEcMOn6pS1vIMjwi0EDBGS7nH008/s1600/mel6.png" alt="Kit 1">
+    <h3>Physics Kit</h3>
+    <p>Hands-on experiments exploring motion, energy, and mechanics.</p>
+    <a href="https://imp.i328067.net/153YD9">Check Offer</a>
+  </div>
+  <div class="kit-card glow-on-scroll">
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi9bD2Rh14Jxc9JkXoKEuPOWLejzyjxAvyB_8SAv5A1KVueq0s1oNN7N9rP4Su7ceVf7iQ6R_oZ5HTaihpPR98_64zrsm2BQrXbxKrFkWO0WwSCUvAmBAapLTjsy5exICxULcCK9vwQoryvhDGi07F8AYY4wMlJXchhVx8_2B7F0bhZqwEoKL7t5Px_A-U/s1600/mel5.png" alt="Kit 2">
+    <h3>Chemistry Kit</h3>
+    <p>Safe chemical experiments to spark curiosity and learning.</p>
+    <a href="https://imp.i328067.net/153YD9">Check Offer</a>
+  </div>
+  <div class="kit-card glow-on-scroll">
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBU7aT544zBxCBdOkRvO8uIJiMDFrDRu7-ndYBV6W-IWj2WOFd6_Q9j5QLmQQpax5Gm9SxQ2fVZZyalNi_eEg3V8sSCocXfDinBY5pf0CkSRpz0zfjKLlREK6fh_qTjSUJYSahKnPXP19KWHUlQdO_r-M05ymKGXIxDX4q_S0gFv8WowqcMMOKLa179fY/s1600/mel4.png" alt="Kit 3">
+    <h3>Biology Kit</h3>
+    <p>Explore life sciences with engaging experiments and discoveries.</p>
+    <a href="https://imp.i328067.net/153YD9">Check Offer</a>
+  </div>
+  <div class="kit-card glow-on-scroll">
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZ_tT4lF7Hj-Zp87Uyg6ZpYz4__vwKeGn30DEh90wn5D7h8Y61lSD12Uvun_TMy2zJ2YMpen-VmUJRAKMXSic34vRPZ8dLIgt38nAH3_6qqrzuWng4-h1Aat6wuG1NZjMljvE-ZefB9XT05Yk6hG2Z6jTNGiE6xSLkUestNHhyphenhyphenwsM3LlFMZbzgmZDSQh4/s1600/mel3.jfif" alt="Kit 4">
+    <h3>Robotics Kit</h3>
+    <p>Build and program simple robots while learning engineering basics.</p>
+    <a href="https://imp.i328067.net/153YD9">Check Offer</a>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="container testimonials fade-in">
+  <h2>What Our Customers Say</h2>
+  <div class="testimonial-item glow-on-scroll">
+    <p>"My kids love these kits! They’ve learned so much while having fun."</p>
+    <h4>- Sarah T.</h4>
+  </div>
+  <div class="testimonial-item glow-on-scroll">
+    <p>"Great quality and very educational. Highly recommend for young scientists."</p>
+    <h4>- John D.</h4>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="container faq fade-in">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h4>What age is this kit suitable for?</h4>
+    <p>Our kits are designed for kids 8+, teens, and curious adults.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Are the materials safe?</h4>
+    <p>Yes! All experiments use safe, non-toxic materials approved for educational use.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Do I need prior science knowledge?</h4>
+    <p>No prior knowledge is required—everything is explained step by step!</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="fade-in">
+  &copy; 2025 Chem Kit Daily. All rights reserved.
+</footer>
+
+<!-- Floating Social Icons -->
+<div class="social-icons fade-in">
+  <a href="#" title="Facebook">F</a>
+  <a href="#" title="Twitter">T</a>
+  <a href="#" title="LinkedIn">L</a>
+  <a href="#" title="WhatsApp">W</a>
+</div>
+
+<!-- Floating New Update Button -->
+<div class="update-btn">
+  <a href="googleformlink" target="_blank">New Update</a>
+</div>
+
+<!-- Scripts -->
+<script>
+  // Countdown Timer
+  const countDownDate = new Date("Oct 15, 2025 23:59:59").getTime();
+  const countdownFunction = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = countDownDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML = `Hurry! Offer ends in: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+    if (distance < 0) {
+      clearInterval(countdownFunction);
+      document.getElementById("countdown").innerHTML = "Offer has ended!";
+    }
+  }, 1000);
+
+  // Fade-in and Glow animation on scroll
+  const faders = document.querySelectorAll('.fade-in, .glow-on-scroll');
+  const appearOptions = {threshold: 0.2, rootMargin: "0px 0px -50px 0px"};
+  const appearOnScroll = new IntersectionObserver(function(entries, observer){
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    });
+  }, appearOptions);
+  faders.forEach(fader => {appearOnScroll.observe(fader)});
+
+  // Particle Background
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const particlesArray = [];
+  class Particle {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 3 + 1;
+      this.speedX = Math.random() * 1 - 0.5;
+      this.speedY = Math.random() * 1 - 0.5;
+      this.color = '#00ff7f';
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      if(this.x > canvas.width) this.x = 0;
+      if(this.x < 0) this.x = canvas.width;
+      if(this.y > canvas.height) this.y = 0;
+      if(this.y < 0) this.y = canvas.height;
+    }
+    draw() {
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+      ctx.fill();
+    }
+  }
+  function initParticles(){for(let i=0;i<100;i++){particlesArray.push(new Particle());}}
+  function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particlesArray.forEach(p=>{p.update();p.draw();});requestAnimationFrame(animateParticles);}
+  initParticles();
+  animateParticles();
+  window.addEventListener('resize',()=>{canvas.width = window.innerWidth;canvas.height = window.innerHeight;});
+</script>
+</body>
+</html>
